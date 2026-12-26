@@ -2,7 +2,7 @@
 - [Home](https://github.com/aivrar/rocko-3d-studio/wiki)
 - [Repository](https://github.com/aivrar/rocko-3d-studio)
 - [Agent Skill (`docs/SKILL.md`)](https://github.com/aivrar/rocko-3d-studio/blob/main/docs/SKILL.md)
-- [Releases (`v0.2.0`)](https://github.com/aivrar/rocko-3d-studio/releases)
+- [Releases (`v0.3.0`)](https://github.com/aivrar/rocko-3d-studio/releases)
 
 ### Agent Rocko Hub
 - [Agent Rocko Repo](https://github.com/aivrar/AgentRocko)
@@ -15,7 +15,7 @@
 ### All 11 Rocko Apps
 - [Rocko App Manager](https://github.com/aivrar/rocko-app-manager) ([Wiki](https://github.com/aivrar/rocko-app-manager/wiki))
 - [Rocko DAW](https://github.com/aivrar/rocko-daw) ([Wiki](https://github.com/aivrar/rocko-daw/wiki))
-- [Rocko 3D Studio](https://github.com/aivrar/rocko-3d-studio) (`v0.2.0`) *(current)*
+- [Rocko 3D Studio](https://github.com/aivrar/rocko-3d-studio) (`v0.3.0`) *(current)*
 - [Rocko Game Studio](https://github.com/aivrar/rocko-game-studio) ([Wiki](https://github.com/aivrar/rocko-game-studio/wiki))
 - [Rocko CAD Studio](https://github.com/aivrar/rocko-cad-studio) ([Wiki](https://github.com/aivrar/rocko-cad-studio/wiki))
 - [Rocko Motion Studio](https://github.com/aivrar/rocko-motion-studio) ([Wiki](https://github.com/aivrar/rocko-motion-studio/wiki))
@@ -25,9 +25,10 @@
 - [Rocko Torrent](https://github.com/aivrar/rocko-torrent) ([Wiki](https://github.com/aivrar/rocko-torrent/wiki))
 - [Rocko Train Studio](https://github.com/aivrar/rocko-train-studio) ([Wiki](https://github.com/aivrar/rocko-train-studio/wiki))
 
-### 5 Official Skill Packs
+### 6 Official Skill Packs
 - [Rocko GameDev Skills](https://github.com/aivrar/rocko-gamedev-skills) ([Wiki](https://github.com/aivrar/rocko-gamedev-skills/wiki))
 - [Rocko 3D Blender Skills](https://github.com/aivrar/rocko-3d-blender-skills) ([Wiki](https://github.com/aivrar/rocko-3d-blender-skills/wiki))
 - [Rocko Motion Video Skills](https://github.com/aivrar/rocko-motion-video-skills) ([Wiki](https://github.com/aivrar/rocko-motion-video-skills/wiki))
 - [Rocko UI Craft Skills](https://github.com/aivrar/rocko-ui-craft-skills) ([Wiki](https://github.com/aivrar/rocko-ui-craft-skills/wiki))
 - [Rocko Gemini Dev Skills](https://github.com/aivrar/rocko-gemini-dev-skills) ([Wiki](https://github.com/aivrar/rocko-gemini-dev-skills/wiki))
+- [Rocko Game Modding Skills](https://github.com/aivrar/rocko-game-modding-skills) ([Wiki](https://github.com/aivrar/rocko-game-modding-skills/wiki))
