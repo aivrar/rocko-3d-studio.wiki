@@ -1,49 +1,117 @@
-[![Rocko 3D Studio](https://raw.githubusercontent.com/aivrar/rocko-3d-studio/main/docs/assets/hero.png)](https://agentrocko.com/)
+<div align="center">
+  <a href="https://agentrocko.com/">
+    <img src="https://raw.githubusercontent.com/aivrar/rocko-3d-studio/main/docs/assets/hero.png" alt="Rocko 3D Studio — Official Agent Rocko App" width="100%" />
+  </a>
 
-# Rocko 3D Studio Wiki
+  <h1>Rocko 3D Studio</h1>
 
-**Rocko 3D Studio** is a community **Rocko App** (`agent-rocko-app`) wrapping [`microsoft/TRELLIS.2`](https://github.com/microsoft/TRELLIS.2) (MIT) for single-image to textured 3D asset (`.glb` with PBR materials) generation with a built-in interactive Canvas 3D turntable preview.
+  <p><strong>Local Image-to-3D GLB & PBR mesh studio for Agent Rocko wrapping microsoft/TRELLIS.2 with interactive Canvas 3D orbit preview.</strong></p>
+
+  <p>
+    <a href="https://github.com/aivrar/rocko-3d-studio/releases/latest"><img src="https://img.shields.io/github/v/release/aivrar/rocko-3d-studio?style=flat-square&color=3159ff" alt="Latest Release" /></a>
+    <a href="https://github.com/aivrar/AgentRocko"><img src="https://img.shields.io/badge/Agent%20Rocko-App%20v1.5-3159ff?style=flat-square" alt="Agent Rocko App" /></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License" /></a>
+    <a href="https://github.com/aivrar/rocko-3d-studio/wiki"><img src="https://img.shields.io/badge/docs-Wiki-0ea5e9?style=flat-square" alt="App Wiki" /></a>
+  </p>
+
+  <p>
+    <a href="https://github.com/aivrar/AgentRocko"><strong>Agent Rocko Hub</strong></a> ·
+    <a href="https://agentrocko.com/"><strong>Website</strong></a> ·
+    <a href="https://agentrocko.com/manual/"><strong>User Manual</strong></a> ·
+    <a href="https://github.com/aivrar/rocko-3d-studio/wiki"><strong>App Wiki</strong></a> ·
+    <a href="https://github.com/aivrar/rocko-3d-studio/releases"><strong>Releases (<code>v0.3.0</code>)</strong></a> ·
+    <a href="https://agentrocko.com/projects/#rocko-apps"><strong>All 11 Rocko Apps</strong></a>
+  </p>
+</div>
 
 ---
 
-## What's New in `v0.2.0` (3D Asset Factory)
-- **5 New Co-Driven Tools (`12` total):** `procedural_3d_generate`, `rig_plan`, `mesh_repair`, `splat_inspect`, and `backend_catalog`.
-- **Offline CPU Procedural Meshes:** Generate watertight OBJ or self-contained glTF assets (`cube`, `pyramid`, etc.) offline with zero GPU required.
-- **UniRig Skeleton Planning & Mesh/Splat QA:** Plan humanoid/creature rigs for TRELLIS.2 assets (`rig_plan`), inspect/repair local STL/OBJ/PLY meshes (`mesh_repair`), inspect Gaussian splats (`splat_inspect`), and probe 11 optional local 3D backends read-only (`backend_catalog`).
-- **Verified Live:** `10/10` Linux Python 3.14 tests (`0` `ResourceWarning`s), `12` tools, [`docs/SKILL.md`](https://github.com/aivrar/rocko-3d-studio/blob/main/docs/SKILL.md).
+## What's New in `v0.3.0`
 
----
+- **Offline Ashen render planning** adds `ashen_render_plan` as the 13th agent tool. Plan an offscreen frame for a local OBJ, GLB, or STL, or for a procedural cube or pyramid. The plan includes camera and light settings and a trimesh-to-Ashen triangle recipe.
+- **17 backends in `backend_catalog`** include Ashen, Blender MCP, MeshLab, Hunyuan3D-2, HY-Motion, and Nerfstudio. Each new entry checks for a user-staged local marker and reports its license and opt-in notice.
+
+## What It Does
+
+**Rocko 3D Studio** (`v0.3.0`) brings local image-to-3D mesh generation into Agent Rocko through an isolated TRELLIS.2 GPU runtime. [Agent Rocko](https://github.com/aivrar/AgentRocko) · [TRELLIS.2](https://github.com/microsoft/TRELLIS)
+
+- **Image to Textured 3D (`GLB` + PBR):** Turn reference images into textured 3D meshes with SHA-256 verified artifact handoff.
+- **Interactive 3D Canvas Preview:** Inspect and drag-to-orbit generated meshes directly inside Agent Rocko's Canvas pane.
+- **Opt-in GPU Runtime:** CUDA, PyTorch, and TRELLIS.2 weights are staged in `data/runtime/`. Generation requires a GPU lease.
 
 ## Install in Agent Rocko
-1. Open **Apps** in Agent Rocko (or **Rocko App Manager**).
-2. Search GitHub for `rocko-3d-studio` or paste `https://github.com/aivrar/rocko-3d-studio`.
-3. Review permissions (`data.read`, `data.write`, `gpu.use`) and click **Install**.
+
+1. Download or launch [**Agent Rocko**](https://github.com/aivrar/AgentRocko/releases/latest) ([agentrocko.com](https://agentrocko.com/)).
+2. Open **Apps → Discover**, search `rocko-3d-studio` (or `topic:agent-rocko-app`), and click **Install**.
+3. Click **Open in Canvas** to preview 3D meshes or run **TRELLIS.2 Setup** when you want GPU generation enabled.
+
+## Agent Tools & Handoff
+
+`asset_list`, `asset_save`, `preflight`, `generate_3d`, `mesh_preview`, `asset_export`, `runtime_status`.
+
+- Input images are verified by `sha256` inside `data/inbox/` before generation.
+- `generate_3d` runs as a GPU-leased background job writing `model.glb`, preview geometry (`positions.f32`, `indices.u32`), and `meta.json` under `data/assets/<asset_id>/`.
+- `asset_export` returns verified path, SHA-256, and byte size for Agent Rocko's content store.
+- `procedural_3d_generate` creates a cube or pyramid as OBJ or self-contained glTF. `rig_plan` plans UniRig skinning for a generated GLB. `mesh_repair` inspects OBJ and STL topology, and `splat_inspect` reads PLY and SPLAT metadata.
+
+### Plan an Ashen render
+
+Call `ashen_render_plan` with `{"shape":"pyramid","size":2}` or an existing mesh such as
+`{"relative_path":"data/inbox/chair.glb","width":800,"height":600}`. The read-only
+tool checks the mesh path and returns a render plan without opening the mesh or
+starting a renderer. The plan shows how to pass vertices and zero-based faces to
+`ashen_core.geometry.triangles(vertices, faces)` in a user-installed Ashen runtime.
+See the [tool guide](docs/SKILL.md) for camera and lighting options.
+
+To record one of the six new backends after staging it, create a nonempty regular
+`entrypoint` file in `data/runtime/<backend>/`. The catalog reports marker presence only.
+The new backends are external to the MIT app. Preserve Ashen's upstream NOTICE
+and check the license of the installed Blender MCP release. The Tencent
+Community license for Hunyuan3D-2 and HY-Motion excludes the EU, UK, and KR.
+
+Run the backend tests from the repository root.
+
+```sh
+python -m unittest discover -s rocko-3d-studio/tests -v
+```
 
 ---
 
-## Setting Up the Optional TRELLIS.2 GPU Runtime
-Nothing downloads automatically. When ready to run GPU 3D generation (24 GB VRAM recommended for full TRELLIS.2):
-1. Set up the isolated TRELLIS.2 Python environment and checkout under `<app_dir>/data/runtime/`.
-2. Stage local TRELLIS.2 weights under `<app_dir>/data/models/` (runs strictly offline).
-3. Click **TRELLIS.2 Setup** in the app header to check exact missing files via `runtime_status`.
+## Part of the Agent Rocko Ecosystem
 
----
+This app is built for [**Agent Rocko**](https://github.com/aivrar/AgentRocko) — an open-source, MIT-licensed local-first multi-agent AI desktop workspace for Windows and Linux. Install any official app directly from **Apps → Discover** inside Agent Rocko or browse [`topic:agent-rocko-app`](https://github.com/topics/agent-rocko-app).
 
-## Workflow
-1. Stage a source image in `data/inbox/` and create an asset record with its `sha256:...` reference, seed, steps (`1..50`), PBR texture size (`512` / `1024` / `2048` / `4096`), and target face count.
-2. Run **Preflight** to verify the image hash, VRAM warning, and runtime readiness.
-3. Run `generate_3d` as a GPU-leased background job to produce `model.glb` plus a compact preview mesh (`positions.f32` / `indices.u32`).
-4. Click **Load Preview Mesh** to orbit and inspect the geometry directly inside Rocko Canvas (zero external CDNs, strict CSP), and **Export GLB** to get the verified path and SHA-256 hash.
+### Official MIT Rocko Apps (11 Apps)
 
----
+| Project | Version | What It Does | Links |
+| --- | --- | --- | --- |
+| [**Agent Rocko**](https://github.com/aivrar/AgentRocko) | **Core Hub** | Local-first multi-agent AI desktop workspace (Windows & Linux), Canvas apps, Role/Skill Packs & GPU creative studios | [Website](https://agentrocko.com/) · [Wiki](https://github.com/aivrar/AgentRocko/wiki) · [Windows `.exe`](https://github.com/aivrar/AgentRocko/releases/latest) |
+| [**Rocko App Manager**](https://github.com/aivrar/rocko-app-manager) | `v1.2.0` | Starter hub & visual App Builder — pin apps, wrap GitHub repos, design `rocko-app.json` blueprints | [Wiki](https://github.com/aivrar/rocko-app-manager/wiki) · [Releases](https://github.com/aivrar/rocko-app-manager/releases) |
+| [**Rocko DAW**](https://github.com/aivrar/rocko-daw) | `v0.3.0` | AI-native multi-track DAW — Web Audio synth, piano roll, per-track FX rack, deterministic 44.1 kHz game SFX WAVs, MIDI, FluidSynth & ACE-Step 1.5 | [Wiki](https://github.com/aivrar/rocko-daw/wiki) · [Releases](https://github.com/aivrar/rocko-daw/releases) |
+| **Rocko 3D Studio** *(this app)* | `v0.3.0` | TRELLIS.2 image-to-3D, procedural meshes, Ashen render planning, UniRig planning, mesh and splat inspection, and Canvas 3D preview | [Wiki](https://github.com/aivrar/rocko-3d-studio/wiki) · [Releases](https://github.com/aivrar/rocko-3d-studio/releases) |
+| [**Rocko Game Studio**](https://github.com/aivrar/rocko-game-studio) | `v0.1.0` | Co-driven 2D & 3D playable game workbench (Phaser/Three.js/PlayCanvas/Rapier/Rigby2D/PixelFX/jsfxr), live Canvas playtest, HTML5 export & Godot/Unity/Unreal bridges | [Wiki](https://github.com/aivrar/rocko-game-studio/wiki) · [Releases](https://github.com/aivrar/rocko-game-studio/releases) |
+| [**Rocko CAD Studio**](https://github.com/aivrar/rocko-cad-studio) | `v0.1.0` | Code-first parametric mechanical CAD & 3D printing workbench in millimeters — 3D Canvas preview, printability checks, CadQuery scripts & binary STL/OBJ export | [Wiki](https://github.com/aivrar/rocko-cad-studio/wiki) · [Releases](https://github.com/aivrar/rocko-cad-studio/releases) |
+| [**Rocko Motion Studio**](https://github.com/aivrar/rocko-motion-studio) | `v0.1.0` | Code-first 60 FPS motion graphics, explainers & launch video workbench — shot recipes, beat-synced timeline, Brand Kits, `brag_from_repo`, HTML export & VME handoff | [Wiki](https://github.com/aivrar/rocko-motion-studio/wiki) · [Releases](https://github.com/aivrar/rocko-motion-studio/releases) |
+| [**Rocko Code IDE**](https://github.com/aivrar/rocko-code-ide) | `v0.1.0` | VS Code-inspired co-driven codebase workbench — live diffs, SHA-256 locking, local Git, diagnostics, bounded runner & Stage 2 OpenVSCode status | [Wiki](https://github.com/aivrar/rocko-code-ide/wiki) · [Releases](https://github.com/aivrar/rocko-code-ide/releases) |
+| [**Rocko LoRA Studio**](https://github.com/aivrar/rocko-lora-studio) | `v0.1.0` | Flux, Wan 2.1, and SDXL LoRA training studio wrapping `ostris/ai-toolkit` with captioning | [Wiki](https://github.com/aivrar/rocko-lora-studio/wiki) · [Releases](https://github.com/aivrar/rocko-lora-studio/releases) |
+| [**Rocko Talking Studio**](https://github.com/aivrar/rocko-talking-studio) | `v0.2.0` | Audio-driven lip-sync & portrait expression studio — MuseTalk lip-sync + LivePortrait expression/gaze/head-pose animation & combined pipeline | [Wiki](https://github.com/aivrar/rocko-talking-studio/wiki) · [Releases](https://github.com/aivrar/rocko-talking-studio/releases) |
+| [**Rocko Torrent**](https://github.com/aivrar/rocko-torrent) | `v0.1.2` | BitTorrent & open-weight AI model downloader — PirateFace, NostrFace, magnets, optional seeding & static GGUF safety scanning | [Wiki](https://github.com/aivrar/rocko-torrent/wiki) · [Releases](https://github.com/aivrar/rocko-torrent/releases) |
+| [**Rocko Train Studio**](https://github.com/aivrar/rocko-train-studio) | `v0.2.0` | Full-spectrum local trainer — LLM QLoRA/GRPO, VLM, ACE-Step 1.5, TTS, Whisper, diffusion + AnyFlow preset & pre-training GGUF safety checks | [Wiki](https://github.com/aivrar/rocko-train-studio/wiki) · [Releases](https://github.com/aivrar/rocko-train-studio/releases) |
 
-## Tool Reference
-`asset_list`, `asset_save`, `preflight`, `generate_3d`, `mesh_preview`, `asset_export`, `runtime_status`, `procedural_3d_generate`, `rig_plan`, `mesh_repair`, `splat_inspect`, `backend_catalog`.
+### Official Curated MIT Skill Packs (5 Packs · [`topic:agent-rocko-skill`](https://github.com/topics/agent-rocko-skill))
 
----
+Install directly inside Agent Rocko via **Work → Role Packs → Discover & Import → Search GitHub (Skill Packs)**:
 
-## Agent Rocko Ecosystem
+| Skill Pack | Version | Included Craft | Links |
+| --- | --- | --- | --- |
+| [**Rocko GameDev Skills**](https://github.com/aivrar/rocko-gamedev-skills) | `v1.0.0` | 6 skills, 10 lessons — fixed-timestep loops, Three.js QA, Phaser 2D game feel, Godot, Unreal performance & studio coordination | [Wiki](https://github.com/aivrar/rocko-gamedev-skills/wiki) · [Release](https://github.com/aivrar/rocko-gamedev-skills/releases/latest) |
+| [**Rocko 3D Blender Skills**](https://github.com/aivrar/rocko-3d-blender-skills) | `v1.0.0` | 5 skills, 8 lessons — blockout to game-ready GLB, UV/PBR bake, rigging/weights, watertight mesh QA & Gaussian splat cleanup | [Wiki](https://github.com/aivrar/rocko-3d-blender-skills/wiki) · [Release](https://github.com/aivrar/rocko-3d-blender-skills/releases/latest) |
+| [**Rocko Motion Video Skills**](https://github.com/aivrar/rocko-motion-video-skills) | `v1.0.0` | 5 skills, 7 lessons — beat-synced transitions, cinematic product shots, isometric diagrams, kinetic typography & launch video QA | [Wiki](https://github.com/aivrar/rocko-motion-video-skills/wiki) · [Release](https://github.com/aivrar/rocko-motion-video-skills/releases/latest) |
+| [**Rocko UI Craft Skills**](https://github.com/aivrar/rocko-ui-craft-skills) | `v1.0.0` | 4 skills, 6 lessons — keyboard/focus accessibility, layout hierarchy, purposeful transitions & zero-jank Canvas UI hygiene | [Wiki](https://github.com/aivrar/rocko-ui-craft-skills/wiki) · [Release](https://github.com/aivrar/rocko-ui-craft-skills/releases/latest) |
+| [**Rocko Gemini Dev Skills**](https://github.com/aivrar/rocko-gemini-dev-skills) | `v1.0.0` | 3 skills, 5 lessons — multimodal media verification, structured tool calling & grounded long-context workflows | [Wiki](https://github.com/aivrar/rocko-gemini-dev-skills/wiki) · [Release](https://github.com/aivrar/rocko-gemini-dev-skills/releases/latest) |
 
-- **Core Workspace:** [Agent Rocko](https://github.com/aivrar/AgentRocko) · [agentrocko.com](https://agentrocko.com/) · [User Manual](https://agentrocko.com/manual/) · [Windows `.exe` Releases](https://github.com/aivrar/AgentRocko/releases/latest)
-- **All 11 Official MIT Rocko Apps:** [Rocko App Manager](https://github.com/aivrar/rocko-app-manager) · [Rocko DAW](https://github.com/aivrar/rocko-daw) · [Rocko 3D Studio](https://github.com/aivrar/rocko-3d-studio) · [Rocko Game Studio](https://github.com/aivrar/rocko-game-studio) · [Rocko CAD Studio](https://github.com/aivrar/rocko-cad-studio) · [Rocko Motion Studio](https://github.com/aivrar/rocko-motion-studio) · [Rocko Code IDE](https://github.com/aivrar/rocko-code-ide) · [Rocko LoRA Studio](https://github.com/aivrar/rocko-lora-studio) · [Rocko Talking Studio](https://github.com/aivrar/rocko-talking-studio) · [Rocko Torrent](https://github.com/aivrar/rocko-torrent) · [Rocko Train Studio](https://github.com/aivrar/rocko-train-studio)
-- **5 Official Curated MIT Skill Packs ([`topic:agent-rocko-skill`](https://github.com/topics/agent-rocko-skill)):** [Rocko GameDev Skills](https://github.com/aivrar/rocko-gamedev-skills) · [Rocko 3D Blender Skills](https://github.com/aivrar/rocko-3d-blender-skills) · [Rocko Motion Video Skills](https://github.com/aivrar/rocko-motion-video-skills) · [Rocko UI Craft Skills](https://github.com/aivrar/rocko-ui-craft-skills) · [Rocko Gemini Dev Skills](https://github.com/aivrar/rocko-gemini-dev-skills)
+> **Explore more:** [agentrocko.com](https://agentrocko.com/) · [User Manual](https://agentrocko.com/manual/) · [All Projects](https://agentrocko.com/projects/) · [Rocko Apps Guide](https://github.com/aivrar/AgentRocko/wiki/Rocko-Apps) · [Role & Skill Packs Guide](https://github.com/aivrar/AgentRocko/wiki/Role-and-Skill-Packs)
+
+## License
+
+MIT — see [LICENSE](LICENSE).
